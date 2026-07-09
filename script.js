@@ -130,5 +130,104 @@ if (secondaryNoteArea) {
     });
 }
 
+// ==========================================
+// NOTATION BUILDER - MODAL LOGIC
+// Grabbing all the DOM elements we need for the two modals.
+// ==========================================
+
+// The Buttons that open the modals
+const btnLinks = document.getElementById("btn-links-modal");
+const btnScratchpad = document.getElementById("btn-scratchpad-modal");
+
+// The Modals themselves
+const modalLinks = document.getElementById("modal-links");
+const modalScratchpad = document.getElementById("modal-scratchpad");
+
+// The Close Buttons (the little 'X's)
+const closeLinks = document.getElementById("close-links");
+const closeScratchpad = document.getElementById("close-scratchpad");
+
+// ==========================================
+// EVENT LISTENERS FOR OPENING MODALS
+// ==========================================
+
+// When the Useful Links button is clicked, show the links modal
+btnLinks.addEventListener("click", () => {
+    modalLinks.style.display = "block";
+});
+
+// When the Scratchpad button is clicked, show the scratchpad modal
+btnScratchpad.addEventListener("click", () => {
+    modalScratchpad.style.display = "block";
+});
+
+// ==========================================
+// EVENT LISTENERS FOR CLOSING MODALS
+// ==========================================
+
+// Close Links modal when 'X' is clicked
+closeLinks.addEventListener("click", () => {
+    modalLinks.style.display = "none";
+});
+
+// Close Scratchpad modal when 'X' is clicked
+closeScratchpad.addEventListener("click", () => {
+    modalScratchpad.style.display = "none";
+});
+
+// ==========================================
+// GLOBAL CLOSE EVENT (Clicking outside the modal)
+// It is standard practice to let users click the dark background to close modals!
+// ==========================================
+window.addEventListener("click", (event) => {
+    if (event.target === modalLinks) {
+        modalLinks.style.display = "none";
+    }
+    if (event.target === modalScratchpad) {
+        modalScratchpad.style.display = "none";
+    }
+});
+
+// ==========================================
+// SCRATCHPAD LOCAL STORAGE & CONTROLS
+// Because losing your notes is simply unacceptable.
+// ==========================================
+
+const scratchpadArea = document.getElementById("scratchpad-text");
+
+// 1. Auto-save on every single keystroke
+if (scratchpadArea) {
+    scratchpadArea.addEventListener("input", function () {
+        localStorage.setItem("blinkboard_scratchpad_note", scratchpadArea.value);
+    });
+}
+
+// 2. Load the data when the page wakes up
+const savedScratchpad = localStorage.getItem("blinkboard_scratchpad_note");
+if (savedScratchpad !== null) {
+    scratchpadArea.value = savedScratchpad;
+}
+
+// 3. Custom Clear Function for the Scratchpad
+function clearScratchpad() {
+    const message = document.getElementById('messageDiv');
+    
+    // Don't let them clear an empty box, it's bad manners.
+    if (scratchpadArea.value === '') {
+        alert('The scratchpad is already empty, darling!');
+        console.log('Nothing to clear in the scratchpad.');
+        return;
+    }
+    
+    // Annihilate the text
+    scratchpadArea.value = '';
+    
+    // Purge it from the browser's memory
+    localStorage.removeItem("blinkboard_scratchpad_note");
+    
+    console.log('Scratchpad Cleared!');
+    message.textContent = 'Scratchpad Cleared!';
+}
+
 // Initialize the data check when the script runs
 loadFromLocalStorage();

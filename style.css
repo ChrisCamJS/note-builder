@@ -207,6 +207,144 @@ button:hover {
     margin-bottom: 10px;
 }
 
+/* ==========================================
+   FULLSCREEN MODAL BASE STYLES
+   Hidden by default, covers 100% of the viewport with a dark backdrop
+   ========================================== */
+.fullscreen-modal {
+    display: none; /* Hidden strictly until summoned */
+    position: fixed; 
+    z-index: 9999; /* Ensures it sits on top of absolutely everything else */
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.7); /* A classy, semi-transparent dark overlay */
+}
+
+/* ==========================================
+   MODAL CONTENT BOX
+   The actual white box that holds the links or text area.
+   Sized to 90% width/height for that "nearly full screen" feel.
+   ========================================== */
+.modal-content {
+    /* The Glassmorphism Magic */
+    background: rgba(255, 255, 255, 0.15); /* A sheer, ghostly white tint */
+    backdrop-filter: blur(15px); /* This is what creates the frosty blur */
+    -webkit-backdrop-filter: blur(15px); /* Ensures Safari plays nicely */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* A subtle, glossy edge to define the shape */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* A deep, soft shadow for a floating effect */
+    
+    /* Layout Essentials */
+    margin: 2% auto;
+    padding: 30px;
+    border-radius: 16px; /* Slightly rounder edges look much sleeker with glass */
+    width: 90%; 
+    height: 90%; 
+    display: flex;
+    flex-direction: column; 
+    color: #ffffff; /* We need white text to contrast elegantly against the glass */
+}
+
+/* ==========================================
+   THE CLOSE BUTTON (The 'X')
+   ========================================== */
+.close-modal {
+    color: #ffffff;
+    align-self: flex-end; 
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #ff4d4d; 
+    transform: rotate(90deg); /* Give it a playful little spin when hovered */
+}
+
+/* ==========================================
+   LINKS MODAL SPECIFIC STYLES
+   Updating the inner boxes so they don't block our lovely glass!
+   ========================================== */
+.links-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.link-section {
+    flex: 1; 
+    /* A semi-transparent dark well so the links pop visually */
+    background: rgba(0, 0, 0, 0.4); 
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.link-section h3 {
+    margin-top: 0;
+    color: #f5ef42; /* Tie in that lovely yellow from your main header */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.link-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.link-section li {
+    margin-bottom: 12px;
+}
+
+.link-section a {
+    color: #ffffff; 
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block; /* Allows the transform to work smoothly */
+}
+
+.link-section a:hover {
+    color: orange;
+    transform: translateX(5px); /* A cheeky little nudge to the right on hover */
+}
+
+/* ==========================================
+   SCRATCHPAD MODAL SPECIFIC STYLES
+   Ensures the text area fills the remaining modal space.
+   ========================================== */
+#scratchpad-text {
+    flex-grow: 1; 
+    width: 100%;
+    margin-top: 15px;
+    padding: 20px;
+    font-family: 'Consolas', monospace; /* A proper coder's font */
+    font-size: 16px;
+    line-height: 1.5;
+    
+    /* The Glassy Textarea */
+    background: rgba(0, 0, 0, 0.3); /* Dark, transparent background */
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    resize: none; 
+    outline: none; /* Banishes the horrid default browser focus ring */
+    transition: border 0.4s ease, background 0.4s ease;
+}
+
+#scratchpad-text:focus {
+    border: 1px solid #f5ef42; /* Glows yellow when you are typing */
+    background: rgba(0, 0, 0, 0.5); /* Darkens slightly to focus your eyes */
+}
+
+#scratchpad-text::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
 #footer {
     color: white;
     text-align: end;

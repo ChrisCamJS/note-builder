@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blinkboard Version 1.0</title>
+    <title>Noteboard Version 1.0</title>
     
     <!-- Link to your background image icon -->
     <link rel="icon" type="image/jpeg" href="images/bg1.JPG">
@@ -14,7 +14,7 @@
     <div class="container">
         <!-- Main Application Header -->
         <header id='header'>
-            <h1>Blinkboard Quick Notes</h1>
+            <h1>Noteboard Quick Notes</h1>
         </header>
 
         <div class="notes-wrapper">
@@ -54,6 +54,63 @@
         <div id='patientModal' class='hidden callerModal'></div>
         <div id='authRepModal' class='hidden callerModal'></div>
         <div id='presciberModal' class='hidden callerModal'></div>
+
+        <!-- ==========================================
+     NOTATION BUILDER UPGRADES
+     Add these buttons where your current controls are.
+     ========================================== -->
+<button id="btn-links-modal" class="upgrade-btn">Useful Links</button>
+<button id="btn-scratchpad-modal" class="upgrade-btn">Scratchpad</button>
+
+<!-- ==========================================
+     MODAL 1: USEFUL LINKS
+     A nearly full-screen overlay for Guru & General URLs
+     ========================================== -->
+<div id="modal-links" class="fullscreen-modal">
+    <div class="modal-content">
+        <!-- Close button to dismiss the modal -->
+        <span class="close-modal" id="close-links">&times;</span>
+        <h2>Useful Links</h2>
+        
+        <div class="links-container">
+            <!-- Section 1: Guru Links -->
+            <div class="link-section">
+                <h3>Guru</h3>
+                <ul>
+                    <li><a href="#" target="_blank">Guru Resource 1</a></li>
+                    <li><a href="#" target="_blank">Guru Resource 2</a></li>
+                </ul>
+            </div>
+            
+            <!-- Section 2: General Websites -->
+            <div class="link-section">
+                <h3>General Websites</h3>
+                <ul>
+                    <li><a href="#" target="_blank">General Site 1</a></li>
+                    <li><a href="#" target="_blank">General Site 2</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+     MODAL 2: SCRATCHPAD
+     A nearly full-screen text area for copying/pasting notes
+     ========================================== -->
+<div id="modal-scratchpad" class="fullscreen-modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-scratchpad">&times;</span>
+        <h2>Scripting Scratchpad</h2>
+        
+        <textarea id="scratchpad-text" placeholder="Paste your suggested scripting and brilliant ideas here..."></textarea>
+        
+        <div class="controls" style="margin-top: 15px; justify-content: flex-start; gap: 10px;">
+            <button id="copyBtnScratch" class="copyBtn" onclick="copyText('scratchpad-text')">Copy</button>
+            <button id="clearBtnScratch" class="clearBtn" onclick="clearScratchpad()">Clear</button>
+        </div>
+    </div>
+</div>
         
         <!-- Footer Credit -->
         <footer id='footer'>
