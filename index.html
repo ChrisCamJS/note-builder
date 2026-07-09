@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkboard Version 1.0</title>
+    
+    <!-- Link to your background image icon -->
+    <link rel="icon" type="image/jpeg" href="images/bg1.JPG">
+    <!-- Link to our freshly rescued CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Application Header -->
+        <header id='header'>
+            <h1>Blinkboard Quick Notes</h1>
+        </header>
+
+        <div class="notes-wrapper">
+            <!-- Primary Notepad Container -->
+            <div class="note-box" id="noteBox1">
+                <button class="toggle-btn" id="toggleBtn1" onclick="toggleNote('noteBox1', 'toggleBtn1')" title="Hide/Show Notepad">&minus;</button>
+                <textarea id="notepad1" placeholder="Type Your Notes Here...."></textarea>
+                
+                <div class="controls">
+                    <button id="copyBtn1" class="copyBtn" onclick="copyText('notepad1')">Copy</button>
+                    <button id="clearBtn1" class="clearBtn" onclick="clearText('notepad1')">Clear</button>
+                    <button id="patientBtn1" onclick="patient('notepad1')">PT</button>
+                    <button id="authRepBtn1" onclick="authRep('notepad1')">AR</button>
+                    <button id="prescriberBtn1" onclick="prescriber('notepad1')">Pre</button>
+                </div>
+            </div>
+
+            <!-- Secondary Notepad Container -->
+            <div class="note-box" id="noteBox2">
+                <button class="toggle-btn" id="toggleBtn2" onclick="toggleNote('noteBox2', 'toggleBtn2')" title="Hide/Show Notepad">&minus;</button>
+                <textarea id="notepad2" placeholder="Secondary Notes...."></textarea>
+                
+                <div class="controls">
+                    <button id='copyBtn2' class="copyBtn" onclick="copyText('notepad2')">Copy</button>
+                    <button class="clearBtn" id="clearBtn2" onclick="clearText('notepad2')">Clear</button>
+                    <button id="patientBtn2" onclick="patient('notepad2')">PT</button>
+                    <button id="authRepBtn2" onclick="authRep('notepad2')">AR</button>
+                    <button id="prescriberBtn2" onclick="prescriber('notepad2')">Pre</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Message Display -->
+        <div id="messageDiv"></div>
+        
+        <!-- Hidden Modals (Ready for future expansion) -->
+        <div id='patientModal' class='hidden callerModal'></div>
+        <div id='authRepModal' class='hidden callerModal'></div>
+        <div id='presciberModal' class='hidden callerModal'></div>
+        
+        <!-- Footer Credit -->
+        <footer id='footer'>
+            Created by <a id='footerLink' href='https://chriscam.pro/' target='_blank'>Christopher Cameron Tow</a>
+        </footer>
+    </div>
+    
+    <!-- Link to our JavaScript logic -->
+    <script src="script.js"></script>
+</body>
+</html>

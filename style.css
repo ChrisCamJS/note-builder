@@ -1,0 +1,233 @@
+/* =========================================
+   Global & Body Styles
+========================================= */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-image: url('images/bg1.JPG');
+    background-size: cover;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+#header {
+    text-align: center; 
+    color: #f5ef42;
+}
+
+/* =========================================
+   Notepad Container Styles
+========================================= */
+
+.notes-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 75vh; /* Gives the notepads a defined arena to wrestle for space */
+    width: 100%;
+}
+
+.note-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    opacity: .85;
+    
+    /* The Flexbox Magic */
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Shares space equally by default */
+    overflow: hidden; /* Keeps text from spilling out when collapsed */
+    position: relative; /* Anchors our absolute-positioned toggle button */
+    
+    /* The smooth transform transition */
+    transition: flex 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+}
+
+/* Add a slight opacity bump when interacting with the note-box */
+.note-box:hover, .note-box:focus-within {
+    opacity: .99;
+}
+
+.note-box.collapsed {
+    flex: 0 0 35px; /* Shrinks the box to just 35px high */
+    padding-bottom: 0;
+    opacity: 0.7;
+}
+
+/* =========================================
+   Toggle Button Styles
+========================================= */
+.toggle-btn {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 0;
+    margin: 0;
+    z-index: 10;
+}
+
+.toggle-btn:hover {
+    color: orange;
+    transform: scale(1.2);
+}
+
+
+
+
+/* =========================================
+   Textarea Styles
+========================================= */
+textarea {
+    width: 100%;
+    flex: 1; /* Allows textarea to stretch and fill the available note-box space */
+    height: auto; /* Overrides the old fixed height */
+    min-height: 50px;
+    margin-top: 15px; /* Makes room for the toggle button */
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: none; /* We disable manual resize since Flexbox handles it now! */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: ease .5s;
+}
+
+/* Textarea Specifics */
+#notepad1 {
+    background-color: blue;
+    opacity: .8;
+    color: white;
+}
+/* Note: Changed 'light-blue' to valid CSS 'lightblue' */
+#notepad1:hover, #notepad1:focus, #notepad1:active {
+    opacity: .9; 
+    background-color: blue; 
+    transform: translateY(-2px);
+}
+
+#notepad2 {
+    background-color: teal;
+    opacity: .8;
+    color: white;
+}
+/* Note: Changed 'light-green' to valid CSS 'lightgreen' */
+#notepad2:hover, #notepad2:focus, #notepad2:active {
+    opacity: .9; 
+    background-color: teal; 
+    transform: translateY(-2px);
+}
+
+textarea::placeholder { 
+    color: yellow; 
+}
+
+/* =========================================
+   Button & Control Styles
+========================================= */
+.controls {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+    justify-content: space-around;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin: 5px;
+    transition: ease .5s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* Button Color Variations */
+.clearBtn {
+    background-color: red;
+}
+.clearBtn:hover {
+    background-color: black; 
+    color: #f5ef42;
+}
+
+.copyBtn {
+    background-color: green;
+}
+.copyBtn:hover {
+    background-color: orange;
+}
+
+#patientBtn1, #patientBtn2 {
+    background-color: black;
+}
+#patientBtn1:hover, #patientBtn2:hover {
+    background-color: orange;
+}
+
+#authRepBtn1, #authRepBtn2 {
+    background-color: black;
+}
+#authRepBtn1:hover, #authRepBtn2:hover {
+    background-color: orange;
+}
+
+#prescriberBtn1, #prescriberBtn2 {
+    background-color: black;
+}
+#prescriberBtn1:hover, #prescriberBtn2:hover {
+    background-color: orange;
+}
+
+/* =========================================
+   Utility & Footer Styles
+========================================= */
+#messageDiv {
+    text-align: center; 
+    color: #f5ef42; 
+    font-weight: 650; 
+    height: 15px; 
+    margin-bottom: 10px;
+}
+
+#footer {
+    color: white;
+    text-align: end;
+    margin: 10px; /* Corrected your missing colon here! */
+    padding: 5px;
+    text-decoration: underline;
+}
+
+#footerLink {
+    color: white;
+    transition: ease .5s;
+}
+#footerLink:hover {
+    color: orange;
+}
+
+/* Caller Modal Styles */
+.callerModal {
+    background-color: blue;
+    color: white;
+}
+.hidden {
+    display: none;
+}
